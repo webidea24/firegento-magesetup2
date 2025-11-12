@@ -63,9 +63,14 @@ class AddVisibleInCheckoutAttributesToCustomOptionsPlugin
             return [];
         }
 
-        foreach ($attributes as $attribute) {
+        foreach ($attributes as $attributeCode => $attribute) {
             $attributeFrontend = $attribute->getFrontend();
-            $value = $attributeFrontend->getValue($product);
+
+            if ($attributeCode === 'sku') {
+                $value = $item->getProduct()->getSku();
+            } else {
+                $value = $attributeFrontend->getValue($product);
+            }
 
             if ($item instanceof AbstractItem && $product->getTypeId() === 'configurable') {
                 if (in_array($attribute->getId(), $configurableAttributes) || !count($item->getChildren())) {
